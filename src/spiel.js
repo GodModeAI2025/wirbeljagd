@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {PI,TAU,sin,cos,abs,min,max,sqrt,pow,floor,round,exp,atan2,hypot,clamp,mix,smooth,damp,wrap,vec,scene,camera,renderer,state,random,run,finish,stats,$,setText,axes,held,flash,impact,moment,view,sound,ambience,load,store,meter} from './engine.js';
+import {PI,TAU,sin,cos,abs,min,max,sqrt,pow,floor,round,exp,atan2,hypot,clamp,mix,smooth,damp,wrap,vec,scene,camera,renderer,state,random,run,guide,finish,stats,$,setText,axes,held,flash,impact,moment,view,sound,ambience,load,store,meter,mmss} from './engine.js';
 import {group,mesh,mat,loft,unlit,instances,grid,paint,clouds,world,motes,glow,shade,box,rod,disc,label,bake,orb,torus,tube,noiseMap} from './art.js';
 import {rain,stormSky} from './weather.js';
 import {roadMap} from './street.js';
@@ -111,7 +111,7 @@ function farm(){
     o.scale.set(1.37,road?.015:r(.65,1.21),1.1);return new T.Color().setHSL(r(.195,.29),.43,r(.42,.82));
   },false);
   const road=roadMap({wet:true,double:true,color:'#565862',stripe:'#a79068'});road.repeat.set(1,45);
-  const paving=mat(0xc5c5cf,{map:road,bumpMap:road,bumpScale:.036,roughness:.31});
+  const paving=mat(0xc5c5cf,{map:road,bumpMap:road,bumpScale:.028,roughness:.225,metalness:.145});
   const highway=mesh(scene,new T.PlaneGeometry(9.4,744),paving,0,.026,0,false);highway.rotation.x=-PI/2;
   const lane=mesh(scene,new T.PlaneGeometry(7.4,744),paving,0,.036,-110,false);lane.rotation.set(-PI/2,0,PI/2);
   const stripes=paint(120,400,(c,w,h)=>{
@@ -171,9 +171,9 @@ function farm(){
 }
 
 function setup(){
-  stats(['range','Abstand'],['rank','Platz']);
-  sky=world({top:'#271a41',horizon:'#b482b1',ambient:'#e0d9ff',ground:'#797479',light:'#eedaff',hemi:1.22,power:1.55,
-    sun:[-64,35,-28],glow:0,skyPaint:stormSky,reflect:.63,fog:'#4c405b',density:.0083,shadow:45,map:1024,exposure:1.28});
+  stats(['range','Abstand'],['rank','Platz'],['clock','Zeit']);
+  sky=world({top:'#19183c',horizon:'#bc85ac',ambient:'#c8dffc',ground:'#948276',light:'#ffdabf',hemi:1.56,power:1.98,
+    sun:[-64,35,-28],glow:0,skyPaint:stormSky,reflect:.71,fog:'#665774',density:.0074,shadow:45,map:1024,exposure:1.28});
   vortex();farm();
   fall=rain(1850,{extent:32,wind:23,opacity:.27,fall:29,length:.86});
   truck=pickup(scene);
@@ -311,7 +311,7 @@ function draw(dt,t){
   bolts.visible=charged>.13&&charged<.18||charged>.24;
   flashLight.value=bolts.visible?1:0;
   sparks.intensity=bolts.visible?1120:0;
-  sky.air.intensity=bolts.visible?2.54:1.22;
+  sky.air.intensity=bolts.visible?2.54:1.56;
   sky.follow(p.x,0,p.z);
   for(const a of vehicles){
     a.model.position.set(a.x,a.height+.045,a.z);
@@ -333,15 +333,23 @@ function draw(dt,t){
   truck.body.position.y=sin(p.travel*2.7)*.028;
   for(const tire of truck.tires)tire.rotation.x=-p.travel/.532;
   const target=atan2(front.x-p.x,p.z-front.z);
-  const aimYaw=p.air?target-.71:p.angle+clamp(wrapYaw(target-p.angle),-1.08,1.08)*.43;
+  const aimYaw=p.air?target-.48:p.angle+clamp(wrapYaw(target-p.angle),-1.08,1.08)*.43;
   viewAngle=dt?viewAngle+wrapYaw(aimYaw-viewAngle)*(1-exp(-dt*(p.air?3.9:6.4))):aimYaw;
   const title=state.phase==='intro'&&camera.aspect>1;
-  const back=(p.air?10.7:8.88)+(camera.aspect<1?3.44:0),face=vec(sin(viewAngle),0,-cos(viewAngle));
+  const back=(p.air?11.8:8.88)+(camera.aspect<1?3.44:0),face=vec(sin(viewAngle),0,-cos(viewAngle));
   const pos=vec(p.x,p.height,p.z),at=pos.clone().addScaledVector(face,-back);
-  at.y+=p.air?2.71:3.22;if(title)at.x-=3.9;
+  at.y+=p.air?3.55:3.28+abs(p.v)*.018;if(title)at.x-=3.9;
   const look=pos.clone().addScaledVector(face,p.air?5.8:11);look.y+=p.air?1.83:2.93;
   if(title)look.x-=4;
-  view(at,look,58+abs(p.v)*.361+(p.air?6:0),dt,7,p.air?sin(t*3)*.07:p.turn*.044);
+  view(at,look,58+abs(p.v)*.361+(p.air?6:0),dt,7,p.air?sin(t*3)*.035:p.turn*.038);
+  setText('#clock',mmss(180-t));
+  const points=round(p.points)+' P.';
+  if(p.air){
+    const roll=wrapYaw(p.roll+p.tumble*.32),level=abs(roll)<.6&&abs(p.pitch)<.55;
+    const correction=abs(roll)>abs(p.pitch)?-Math.sign(roll)*PI/2:p.pitch>0?PI:0;
+    guide(level?'Fluglage stabil':'Flug · Gegensteuern',level?null:correction,!level);
+  }else if(p.recover>0)guide(($('#playfield').dataset.moment==='ueberschlag'?'Überschlag':'Auf Rädern')+' · '+points);
+  else guide('Sturm · '+points,wrapYaw(target-p.angle),p.dist<22);
   fall(t);setText('#range',round(p.dist)+' m');setText('#rank',place()+' / 6');
 }
 import {race} from './rennen.js';

@@ -28,7 +28,19 @@ Den Link privat behandeln. Er öffnet den freien Platz. Für den Verbindungsaufb
 
 Die Einstellung für den Ton bleibt lokal im Browser.
 
-## Bildvergleich
+## Fahrhinweise und Kameraführung
+
+Am Boden zeigt der Pfeil vom Pickup aus zum Sturm. In der Luft wechselt er auf die Richtung zum Gegensteuern. Dazu kommen Restzeit, Sturmpunkte und eine Rückmeldung zur Landung.
+
+Bei reduzierter Bewegung in den Systemeinstellungen bleibt der Horizont waagerecht. Die Einstellung wird beim Laden gelesen. [Fahrvergleich und Prüfung](docs/RENNTEST.md)
+
+| Vorher | Jetzt |
+| --- | --- |
+| ![Wirbeljagd, frühere Fahrt](bilder/fahrt-alt.jpg) | ![Wirbeljagd, optimierte Fahrt](bilder/fahrt-neu.jpg) |
+
+20 m vom Trichter entfernt beim Gegensteuern in der Luft, jeweils bei Spielschritt 363.
+
+## Erster Bildvergleich
 
 Die Räder haben den Boden verlassen. Der Pickup dreht neben dem Staubfuß des Trichters, 16 Meter vom Zentrum entfernt. Beide Aufnahmen zeigen denselben Spielschritt 292 bei gleicher Eingabe und 1152 × 648 Pixeln.
 

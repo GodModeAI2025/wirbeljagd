@@ -30,7 +30,7 @@ async function test(){
     assert.deepEqual(errors,[]);
     const inspect=()=>p.evaluate(()=>{
       const e=document.getElementById('playfield');
-      return {phase:document.body.dataset.state,frame:Number(e.dataset.frame||0),moment:e.dataset.moment||'',hud:document.getElementById('hud').innerText.replaceAll(/\n+/g,' '),msg:document.querySelector('#flash:not([hidden])')?.textContent||'',title:document.querySelector('h1').innerText};
+      return {phase:document.body.dataset.state,frame:Number(e.dataset.frame||0),moment:e.dataset.moment||'',guide:document.getElementById('guide').textContent,hud:document.getElementById('hud').innerText.replaceAll(/\n+/g,' '),msg:document.querySelector('#flash:not([hidden])')?.textContent||'',title:document.querySelector('h1').innerText};
     });
     const advance=async n=>{
       for(let left=n;left>0;left-=120)await p.evaluate(k=>window.stepFrames(k),Math.min(120,left));
@@ -64,6 +64,9 @@ async function test(){
     await route({p,play,advance,keys,shot,inspect,click});
     assert.equal(shots.length,12);
     assert.equal(shots.at(-1).phase,'ending');
+    assert.ok(shots[5].guide.includes('Flug · Gegensteuern'),shots[5].guide);
+    assert.ok(shots[7].guide.includes('Überschlag'),shots[7].guide);
+    assert.ok(shots[8].guide.includes('Sturm · 254 P'),shots[8].guide);
     assert.ok(shots.filter(s=>s.moment).length>=2);
     assert.deepEqual(errors,[]);
     if(output)fs.writeFileSync(path.join(output,id,'fahrt.json'),JSON.stringify(shots,null,2)+'\n');

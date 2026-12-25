@@ -76,3 +76,11 @@ Die bewegliche Windachse ist eine Kurvenfunktion. Three.js dreht die Wagen in ei
 Der Test fährt 10.800 Schritte und prüft das Ergebnis nach genau drei Spielminuten. In zwei zusätzlichen Starts vergleicht er eine mit Gegenlenken abgefangene Landung mit einem Überschlag und längerer Erholungszeit. Die Räder haben den Boden verlassen. Der Pickup dreht neben dem Staubfuß des Trichters, 16 Meter vom Zentrum entfernt. Prüfe den Vergleich bei identischer Eingabefolge. Miss die Bildrate mit laufender Uhr. Prüfe Start und Steuerung bei 320 Pixeln Breite, Hoch- und Querformat. Spiele zu zweit bis zur Wertung, trenne den Datenkanal und prüfe Wiederaufnahme und Revanche. Protokolliere, was wirklich auf Geräten und was in Browserprozessen geprüft wurde.
 
 Die Windbahn folgt einer Kurve und die Flugdynamik ist vereinfacht. Die sechs Fahrzeuge können einander schieben. Stromleitungen und einzelne herumfliegende Teile sind Kulisse. Bei wiederholten Blitzen flackert das Licht kurz auf.
+
+## Auftrag für die Überarbeitung nach Passregen
+
+Übertrage die Erkenntnisse zur vorausschauenden Kamera, lesbaren Fahrhinweisen und ruckelfreien Bedienung auf Wirbeljagd. Die Fahrregeln, Strecken, Tasten, Geschwindigkeiten, Bestleistungen und das Online-Duell bleiben erhalten. Die Hilfe darf keine Eingabe übernehmen.
+
+Die Kamerarichtung kann nach einem Überschlag von der Richtung der Vorderräder abweichen. Den Sturmwinkel deshalb vom Wagen aus messen. Im Flug den Schwung der Rolle einrechnen, bevor der Lenktipp erscheint.
+
+Pflege die [Technikentscheidung](docs/ARCHITEKTUR.md) und den [neuen Bildvergleich](docs/RENNTEST.md). Halte denselben Moment vor und nach den Änderungen fest. Prüfe mit mindestens zwei getrennten Browserprofilen und teste mehrere Bildschirmgrößen sowie reduzierte Bewegung. Die Messung der Bildrate braucht eine echte Uhr.

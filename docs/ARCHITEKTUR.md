@@ -28,6 +28,14 @@ Die Leitung startet und pausiert die Runde. Beide Browser führen einen eigenen 
 
 Das unveränderte `vendor/pq.min.js` schützt den Datenkanal zusätzlich mit ML-KEM-768, P-256 und AES-GCM. Es bindet die Einladung an die Sitzung und enthält die Lizenzhinweise der verwendeten Noble-Bibliotheken. Ein fehlgeschlagener Aufbau führt zu keiner ungeschützten Verbindung. Die Anwendung benötigt weder Tonaufnahme noch Kamera. Nach einer kurzen Unterbrechung können die beiden Tabs weiterspielen. Geht beim Neuladen der Spielstand verloren, muss die Runde neu beginnen.
 
+## Fahrhilfe und Darstellung
+
+Die Winkel werden relativ zur Fahrtrichtung berechnet und auf eine Umdrehung begrenzt. Die Fluganzeige berücksichtigt Rollwinkel, Drehgeschwindigkeit und Nickwinkel. Der Timer liest die vorhandene Simulationszeit.
+
+Die Anzeige liest den Stand nach dem simulierten Schritt und wirkt weder auf die Physik noch auf die Punktvergabe zurück. Je Zeigerkennung und Tastaturcode bleibt die gehaltene Aktion bis zum letzten Loslassen aktiv. Fokusverlust, Pause und Neustart leeren die Zuordnung. Mit `prefers-reduced-motion` entfällt die Drehung der Kamera um die Blickachse. Stehende Menüs werden beim Wechsel und nach einer Größenänderung neu gezeichnet.
+
+[Prüfergebnisse und Bildpaar](RENNTEST.md)
+
 ## Grenzen der Prüfung
 
 Die Wolkenwand entsteht aus drei ineinander gedrehten Flächen. Gras und Trümmer werden als Instanzen gezeichnet. Die Windbahn folgt einer Kurve und die Flugdynamik ist vereinfacht. Die sechs Fahrzeuge können einander schieben. Stromleitungen und einzelne herumfliegende Teile sind Kulisse. Bei wiederholten Blitzen flackert das Licht kurz auf. Die Bildfolge im [Spielbericht](../README.md) nutzt eine vorgegebene Uhr. Für Leistungswerte zählt der echte Browser-Takt. Das Online-Protokoll dient privaten Runden. Es gibt keine unabhängige Prüfung der Ergebnisse durch einen Turnierserver.
