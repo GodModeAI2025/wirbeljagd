@@ -2,6 +2,8 @@
 
 [**Spielen**](https://godmodeai2025.github.io/wirbeljagd/)
 
+[**Spielszene als GIF** · 3,0 s](bilder/spiel.gif) · [Vorher und nachher](PROMPT.md#bildvergleich) · [Steuerung](PROMPT.md#bedienung) · [Architektur](docs/ARCHITEKTUR.md)
+
 Drei Minuten lang verfolgst du in einem roten Pickup einen wandernden Tornado. Fünf andere Wagen versuchen ebenfalls, ihm möglichst nahe zu kommen. Nähe bringt in jeder Sekunde Punkte, solange die Reifen am Boden bleiben. Der laufende Rang ergibt sich aus der Summe.
 
 ## Start und Steuerung

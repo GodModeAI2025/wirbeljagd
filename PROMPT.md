@@ -84,3 +84,33 @@ Die Windbahn folgt einer Kurve und die Flugdynamik ist vereinfacht. Die sechs Fa
 Die Kamerarichtung kann nach einem Überschlag von der Richtung der Vorderräder abweichen. Den Sturmwinkel deshalb vom Wagen aus messen. Im Flug den Schwung der Rolle einrechnen, bevor der Lenktipp erscheint.
 
 Pflege die [Technikentscheidung](docs/ARCHITEKTUR.md) und den [neuen Bildvergleich](docs/RENNTEST.md). Halte denselben Moment vor und nach den Änderungen fest. Prüfe mit mindestens zwei getrennten Browserprofilen und teste mehrere Bildschirmgrößen sowie reduzierte Bewegung. Die Messung der Bildrate braucht eine echte Uhr.
+
+## Grafik und Steuerung · 26. Dezember 2026
+
+Verfolge den Tornado im Pickup und halte dich in seiner Nähe. Fange die Drehung beim Abheben ab. Erhalte Regeln, Spielstände und vorhandene Spielarten. Nutze die bestehende Darstellung und Eingabesteuerung. Zeige die nächste Aktion vor dem Auslösen und gib nach der Eingabe eine sichtbare Rückmeldung. Bewahre das Solospiel ohne Netz und den zweiten Platz per Einladungslink.
+
+### Bedienung
+
+↑ – Gas · ← → – Lenken · ↓ – Bremsen und rückwärts fahren · Maus ziehen – Fahrtrichtung wählen
+
+Links nach oben ziehen für Gas, seitlich lenken. In der Luft gegensteuern.
+
+### Was sich im Spiel gezeigt hat
+
+Lenken bleibt auch nach dem Abheben sinnvoll. Darauf weist die Hilfe ausdrücklich hin. Auf schmalen Geräten bleibt die Entfernung ablesbar.
+
+Der nasse Untergrund reflektiert das Sturmlicht. Weniger Nebel hält die Silhouette des Wirbels sichtbar. Der Startblick und die Anzeige lassen der Straße mehr Platz.
+
+### Wiederholbare Prüfung
+
+Auf den Wirbel zufahren, nach dem Abheben gegensteuern und bei der Landung die Fahrzeuglage kontrollieren. Die Platzierung am Ende ablesen.
+
+Mit eingerichteter Testumgebung laufen `npm test`, `npm run test:browser`, `npm run test:online`. Für die letzte Prüfung brauchen die beiden Browser eine Netzverbindung. Die [Architektur](docs/ARCHITEKTUR.md) nennt die verwendeten Bausteine und die Grenzen der Prüfung.
+
+### Bildvergleich
+
+Bild 4 von 12, Spielschritt 270 im selben Ablauf. [Spielszene als GIF ansehen](bilder/spiel.gif).
+
+| Vorher | Nachher |
+| --- | --- |
+| ![Wirbeljagd vor der Änderung](bilder/steuerung-vorher.jpg) | ![Wirbeljagd nach der Änderung](bilder/steuerung-nachher.jpg) |

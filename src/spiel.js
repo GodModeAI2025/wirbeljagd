@@ -111,7 +111,7 @@ function farm(){
     o.scale.set(1.37,road?.015:r(.65,1.21),1.1);return new T.Color().setHSL(r(.195,.29),.43,r(.42,.82));
   },false);
   const road=roadMap({wet:true,double:true,color:'#565862',stripe:'#a79068'});road.repeat.set(1,45);
-  const paving=mat(0xc5c5cf,{map:road,bumpMap:road,bumpScale:.028,roughness:.225,metalness:.145});
+  const paving=mat(0xc5c5cf,{map:road,bumpMap:road,bumpScale:.049,roughness:.195,metalness:.167});
   const highway=mesh(scene,new T.PlaneGeometry(9.4,744),paving,0,.026,0,false);highway.rotation.x=-PI/2;
   const lane=mesh(scene,new T.PlaneGeometry(7.4,744),paving,0,.036,-110,false);lane.rotation.set(-PI/2,0,PI/2);
   const stripes=paint(120,400,(c,w,h)=>{
@@ -173,7 +173,7 @@ function farm(){
 function setup(){
   stats(['range','Abstand'],['rank','Platz'],['clock','Zeit']);
   sky=world({top:'#19183c',horizon:'#bc85ac',ambient:'#c8dffc',ground:'#948276',light:'#ffdabf',hemi:1.56,power:1.98,
-    sun:[-64,35,-28],glow:0,skyPaint:stormSky,reflect:.71,fog:'#665774',density:.0074,shadow:45,map:1024,exposure:1.28});
+    sun:[-64,35,-28],glow:0,skyPaint:stormSky,reflect:.84,fog:'#766486',density:.0062,shadow:45,map:1024,exposure:1.28});
   vortex();farm();
   fall=rain(1850,{extent:32,wind:23,opacity:.27,fall:29,length:.86});
   truck=pickup(scene);
@@ -341,6 +341,7 @@ function draw(dt,t){
   at.y+=p.air?3.55:3.28+abs(p.v)*.018;if(title)at.x-=3.9;
   const look=pos.clone().addScaledVector(face,p.air?5.8:11);look.y+=p.air?1.83:2.93;
   if(title)look.x-=4;
+  else if(state.phase==='intro')look.y-=6.5;
   view(at,look,58+abs(p.v)*.361+(p.air?6:0),dt,7,p.air?sin(t*3)*.035:p.turn*.038);
   setText('#clock',mmss(180-t));
   const points=round(p.points)+' P.';
@@ -364,6 +365,6 @@ const duo=race({
 run({duo,id:'wirbeljagd',title:'Wirbel\njagd',over:'Prairie Hills    /    03:00',start:'Motor starten',
   text:'Sechs Wagen, drei Minuten. Halte dich dicht am Tornado. Nur am Boden sammelst du Punkte.',
   aside:'Im Flug die Neigung ausgleichen. Je gerader die Landung, desto schneller fährst du weiter.',
-  keys:'↑   Gas     ↓   Bremse & zurück     ← →   Lenken\nIn der Luft gegensteuern. Mit gedrückter Maus die Richtung wählen.',
-  phone:'Steuerkreis nach oben für Gas. Seitlich lenken. In der Luft gegen die Drehung drücken.',
+  controls:[['↑','Gas'],['← →','Lenken'],['↓','Bremsen und rückwärts fahren'],['Maus ziehen','Fahrtrichtung wählen']],
+  phone:'Links nach oben ziehen für Gas, seitlich lenken. In der Luft gegensteuern.',
   hintDuration:3.46,mouseAxis:true,loss:'Jagd beendet',victory:'Jagd gewonnen',motor:'sawtooth',setup,reset,tick,draw});
