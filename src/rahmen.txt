@@ -83,7 +83,7 @@ button:active,.action.pressed{transform:translateY(1px);filter:brightness(.83)}
 @media(max-height:520px) and (orientation:landscape){
  :root{--space:14px}#card,#panels:not(.intro):not(.ending) #card{gap:10px;padding-block:18px}#lead{font-size:1rem}
  #card h1,#panels:not(.intro) h1{font-size:clamp(36px,11vh,63px)}#aside{font-size:.85rem}
- #panels{align-content:safe center;justify-items:center}#coach{bottom:var(--space);max-width:43vw;font-size:.79rem}
+ #panels{align-content:safe center;justify-items:center}#coach{bottom:var(--pad-low);max-width:43vw;font-size:.79rem}
  #stick{width:90px;height:90px}#touch{max-width:42vw}#touch .action{min-height:46px}
  #flash{font-size:1.45rem}
 }
@@ -137,6 +137,15 @@ button:active,.action.pressed{transform:translateY(1px);filter:brightness(.83)}
  body.touch #panels:is(.controls,.paused) #slot{display:none}
  #slot dl{font-size:.87rem;gap:4px 10px}
  #slot dt{padding:2px 6px}
+}
+@media(max-height:350px) and (orientation:landscape){
+ #panels.intro #card{width:min(74vw,510px);gap:6px;padding-left:6px;padding-block:8px max(8px,env(safe-area-inset-bottom))}
+ #panels.intro #eyebrow{max-width:calc(100vw - 208px);font-size:11px;line-height:1.15;padding-block:3px}
+ #panels.intro #card h1{font-size:clamp(28px,13svh,43px)}
+ #panels.intro #lead{max-width:100%;font-size:15px;line-height:1.25}
+ #panels.intro .panel-buttons{margin-top:0}
+ #panels.intro .panel-buttons button{padding:7px 10px;min-height:44px}
+ #panels.intro #aside{max-width:100%;font-size:13px;line-height:1.25}
 }
 </style>
 </head>
